@@ -1944,10 +1944,7 @@ function ClaudeChatViewBooks() {
             <ul className="list-disc pl-5 md:pl-6 space-y-1">
               <li>Brave New World — Aldous Huxley</li>
               <li>Animal Farm — George Orwell</li>
-              <li>Advaita Vedanta</li>
-              <li>Theory of Karma</li>
               <li>The Second Sex — Simone de Beauvoir</li>
-              <li>Made Easy Advaita</li>
               <li>Self-Reliance — Ralph Waldo Emerson</li>
               <li>The Count of Monte Cristo — Alexandre Dumas</li>
               <li>Chess — Stefan Zweig</li>
