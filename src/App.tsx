@@ -1942,9 +1942,18 @@ function ClaudeChatViewBooks() {
           <div className="font-lora text-[15px] md:text-[16px] leading-relaxed text-[#ece9e2]">
             <p className="mb-3">Well knowing you, I understand these books to be your all time favorites Reading List (books u must read!!)</p>
             <ul className="list-disc pl-5 md:pl-6 space-y-1">
+              <li>Brave New World — Aldous Huxley</li>
+              <li>Animal Farm — George Orwell</li>
+              <li>Advaita Vedanta</li>
+              <li>Theory of Karma</li>
+              <li>The Second Sex — Simone de Beauvoir</li>
+              <li>Made Easy Advaita</li>
+              <li>Self-Reliance — Ralph Waldo Emerson</li>
+              <li>The Count of Monte Cristo — Alexandre Dumas</li>
+              <li>Chess — Stefan Zweig</li>
+              <li>The Metamorphosis — Franz Kafka</li>
+              <li>How to Run a Country — Marcus Tullius Cicero</li>
               <li>Abuse of Evil Richard Bernstein</li>
-              <li>Animal Farm George Orwell</li>
-              <li>Brave New World Aldous Huxley</li>
               <li>Game Theory 101 William Spaniel</li>
               <li>The Stranger Albert Camus</li>
               <li>The Great Gatsby F. Scott Fitzgerald (fun/ interesting read)</li>
