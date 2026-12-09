@@ -2666,6 +2666,15 @@ const T = {
 
 const PROJECT_CARDS: ProjectCard[] = [
   {
+    name: 'Agent Black Box',
+    desc: 'A flight recorder for autonomous AI agents',
+    view: 'project-blackbox',
+    cover: '/agent-blackbox.svg',
+    accent: '#818cf8',
+    tags: [T.python, T.fastapi, T.nextjs, T.ts, T.postgres],
+    live: { label: 'Live', href: 'https://agent-blackbox-one.vercel.app/' },
+  },
+  {
     name: 'AutoWallet',
     desc: 'An AI trading agent that pays for its own tooling with crypto infra',
     view: 'project-autowallet',
@@ -3898,6 +3907,169 @@ function ClaudeChatViewBasis() {
   )
 }
 
+function BlackBoxPreview() {
+  return (
+    <a href="https://agent-blackbox-one.vercel.app/" target="_blank" rel="noopener noreferrer" className="group block">
+      <div className="aspect-video rounded-xl overflow-hidden bg-[#0b0b0b] border border-[#2d2d2a]">
+        <img src="/agent-blackbox.svg" alt="Agent Black Box: record agent actions, evaluate policy, and verify the event ledger" className="w-full h-full object-cover" />
+      </div>
+      <span className="flex items-center justify-between mt-2 text-[12px] text-[#9a9a95] group-hover:text-[#cfcfca]">
+        <span>Open live demo</span><span aria-hidden="true">↗</span>
+      </span>
+    </a>
+  )
+}
+
+function ClaudeChatViewBlackBox() {
+  const link = 'text-[#c96442] underline decoration-[#c96442]/40 underline-offset-2 hover:decoration-[#c96442]'
+  const exchanges = [
+    {
+      question: "what's Agent Black Box?",
+      answer: <>
+        <p className="mb-3"><span className="font-semibold">A flight recorder for autonomous AI agents.</span> An agent can request a tool, attempt a payment, hit a policy limit, or fail halfway through a task. Agent Black Box records those steps so you can reconstruct what happened, see whether the action was authorized, and check whether the recorded evidence has changed.</p>
+        <p>A Python SDK sends instrumented activity to a recording API. The dashboard turns those events into live execution graphs, an event inspector, a linked ledger, and an incident timeline. Try it at <a href="https://agent-blackbox-one.vercel.app/" target="_blank" rel="noopener noreferrer" className={link}>agent-blackbox-one.vercel.app</a>.</p>
+      </>,
+    },
+    {
+      question: 'how does it work?',
+      answer: <>
+        <p className="mb-3">Run a simulated payment agent in the Playground and follow its execution as events arrive. Select a graph node to inspect its inputs, outcome, and policy decision. In <span className="font-semibold">Observe</span> mode, violations are recorded; in <span className="font-semibold">Enforce</span> mode, unauthorized actions are blocked before the instrumented tool runs. Incidents link back to the execution, and replay walks through the recorded history without repeating the action.</p>
+        <p>Each event is linked to the previous one with a SHA-256 hash. Signed Ed25519 checkpoints can be retained separately and checked against exported audit records. The tamper demo changes a copy of the evidence to show verification failing while the original ledger stays intact.</p>
+      </>,
+    },
+    {
+      question: 'what does it prove?',
+      answer: <>
+        <p>It makes recorded actions traceable, authorization decisions reviewable, and later changes to evidence detectable. It cannot prove that an agent recorded everything or told the truth. The payment agents are deterministic simulations: no banking integration, real payments, or paid AI key required.</p>
+      </>,
+    },
+    {
+      question: 'stack?',
+      answer: <>
+        <p><span className="font-semibold">Python + FastAPI</span> for the SDK, event ingestion, policy engine, and ledger; <span className="font-semibold">SQLAlchemy + PostgreSQL</span> for persistence, with SQLite for local setup. <span className="font-semibold">Next.js + TypeScript</span> power the console, with React Flow execution graphs, Recharts, Tailwind, and Server-Sent Events for live updates. SHA-256 links the records; Ed25519 signs the checkpoints.</p>
+      </>,
+    },
+  ]
+  return (
+    <main className="flex-1 flex flex-col h-full bg-[#1a1a1a] overflow-hidden">
+      <div className="flex items-center gap-1.5 px-4 md:px-6 py-3 flex-shrink-0">
+        <span className="text-[15px] text-[#cfcfca]">What's Agent Black Box?</span>
+      </div>
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-[720px] mx-auto px-4 md:px-6 pt-4 pb-40">
+          {exchanges.map(({ question, answer }) => (
+            <div key={question}>
+              <div className="flex justify-end mb-6">
+                <div className="max-w-[88%] md:max-w-[80%] rounded-2xl bg-[#2a2a28] px-4 py-2.5 text-[14px] md:text-[15px] text-[#ececec]">{question}</div>
+              </div>
+              <div className="font-lora text-[15px] md:text-[16px] leading-relaxed text-[#ece9e2] mb-6">{answer}</div>
+            </div>
+          ))}
+          <div className="mt-4"><ClaudeAsterisk size={36} color="#c96442" /></div>
+        </div>
+      </div>
+      <div className="flex-shrink-0 px-6 pb-3">
+        <div className="relative max-w-[720px] mx-auto">
+          <div className="rounded-2xl bg-[#252525] border border-[#34342f] shadow-xl">
+            <div className="px-4 py-3.5"><span className="text-[15px] text-[#6a6a66]">Ask about Agent Black Box</span></div>
+          </div>
+          <p className="text-center text-[11px] text-[#5a5a56] mt-2.5">Claude is AI and can make mistakes. Please double-check responses.</p>
+        </div>
+      </div>
+    </main>
+  )
+}
+
+function ClaudeProjectBlackBoxView({ onNavigate }: { onNavigate: (v: string) => void }) {
+  return (
+    <main className="flex-1 flex flex-col h-full bg-[#1a1a1a] overflow-hidden">
+      <div className="flex-1 overflow-y-auto">
+        <div className="max-w-[1080px] mx-auto px-4 md:px-8 pt-8 pb-20">
+          {/* Back link */}
+          <button
+            onClick={() => onNavigate('projects')}
+            className="flex items-center gap-1.5 mb-6 text-[13px] text-[#9a9a95] hover:text-[#cfcfca] transition-colors"
+          >
+            <ArrowLeft size={15} />
+            <span>All projects</span>
+          </button>
+
+          {/* Title row */}
+          <div className="flex items-start justify-between gap-4 mb-6">
+            <div>
+              <h1 className="font-lora text-[30px] text-[#ece9e2] mb-1">Agent Black Box</h1>
+              <p className="text-[14px] text-[#9a9a95]">A flight recorder for autonomous AI agents</p>
+            </div>
+            <div className="flex items-center gap-1 flex-shrink-0 text-[#9a9a95]">
+              <button className="p-2 rounded-lg hover:bg-[#2a2a28] hover:text-[#cfcfca] transition-colors"><Star size={18} /></button>
+              <button className="p-2 rounded-lg hover:bg-[#2a2a28] hover:text-[#cfcfca] transition-colors"><MoreHorizontal size={18} /></button>
+            </div>
+          </div>
+
+          {/* Two-column layout */}
+          <div className="flex flex-col lg:flex-row gap-5">
+            {/* Left: composer + chats */}
+            <div className="flex-1 min-w-0">
+              {/* Composer */}
+              <div className="rounded-2xl bg-[#252525] border border-[#34342f] shadow-xl mb-6">
+                <div className="px-4 pt-4 pb-2">
+                  <span className="text-[15px] text-[#6a6a66]">Learn More!</span>
+                </div>
+                <div className="flex items-center justify-end px-3 pb-3">
+                  <ModelSelector openUp={false} alignRight />
+                </div>
+              </div>
+
+              {/* Chat list */}
+              <div>
+                <button
+                  onClick={() => onNavigate('blackbox')}
+                  className="flex items-center justify-between w-full px-3 py-3.5 text-left border-b border-[#262624] hover:bg-[#222220] transition-colors"
+                >
+                  <span className="text-[14px] text-[#d4d2cc]">What's Agent Black Box?</span>
+                  <span className="text-[13px] text-[#6a6a66] flex-shrink-0 ml-4">Last message just now</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right: unified panel */}
+            <div className="lg:w-[400px] flex-shrink-0">
+              <div className="rounded-2xl bg-[#202020] border border-[#2d2d2a] overflow-hidden">
+                {/* Instructions */}
+                <div className="p-4">
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-[14px] font-medium text-[#ece9e2]">Instructions</span>
+                    <button className="p-1 rounded-md text-[#9a9a95] hover:bg-[#2a2a28] hover:text-[#cfcfca] transition-colors"><Plus size={16} /></button>
+                  </div>
+                  <p className="text-[13px] leading-relaxed text-[#6a6a66] mb-2">Records what an AI agent did, checks whether it was authorized, and makes the evidence inspectable. A Python SDK and recording API feed a live investigation console.</p>
+                  <ul className="text-[13px] leading-relaxed text-[#6a6a66] list-disc pl-4 space-y-1">
+                    <li>Live execution graphs with recorded inputs and outcomes</li>
+                    <li>Observe or enforce tool permissions and payment limits</li>
+                    <li>SHA-256 event chain with signed Ed25519 checkpoints</li>
+                    <li>Incident investigation, historical replay and audit exports</li>
+                    <li>Simulated payments; no real money moves</li>
+                  </ul>
+                </div>
+
+                <div className="h-px bg-[#2d2d2a]" />
+
+                {/* Files */}
+                <div className="p-4">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[14px] font-medium text-[#ece9e2]">Files</span>
+                    <button className="p-1 rounded-md text-[#9a9a95] hover:bg-[#2a2a28] hover:text-[#cfcfca] transition-colors"><Plus size={16} /></button>
+                  </div>
+                  <BlackBoxPreview />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  )
+}
+
 function ClaudeProjectBasisView({ onNavigate }: { onNavigate: (v: string) => void }) {
   return (
     <main className="flex-1 flex flex-col h-full bg-[#1a1a1a] overflow-hidden">
@@ -4400,7 +4572,7 @@ function Dock({ running, minimized, onOpenChrome, onRestore, onOpenTerminal, ter
   )
 }
 
-const VALID_VIEWS = ['home', 'code', 'marathon', 'chats', 'projects', 'project-basis', 'basis', 'project-sladesk', 'sladesk', 'project-autowallet', 'autowallet', 'project-mitre', 'project-genxl', 'project-personal', 'principles', 'favthings', 'genxl', 'howthisworks', 'mitre', 'whoami', 'books', 'restaurants']
+const VALID_VIEWS = ['home', 'code', 'marathon', 'chats', 'projects', 'project-blackbox', 'blackbox', 'project-basis', 'basis', 'project-sladesk', 'sladesk', 'project-autowallet', 'autowallet', 'project-mitre', 'project-genxl', 'project-personal', 'principles', 'favthings', 'genxl', 'howthisworks', 'mitre', 'whoami', 'books', 'restaurants']
 // Read the current destination from the URL hash (e.g. "#view=favthings&terminal=1").
 function readUrlState() {
   const p = new URLSearchParams(window.location.hash.replace(/^#/, ''))
@@ -4550,6 +4722,8 @@ export default function App() {
         {view === 'marathon' && <ClaudeChatView />}
         {view === 'chats' && <ClaudeChatsView onNavigate={navigate} />}
         {view === 'projects' && <ClaudeProjectsView onNavigate={navigate} />}
+        {view === 'project-blackbox' && <ClaudeProjectBlackBoxView onNavigate={navigate} />}
+        {view === 'blackbox' && <ClaudeChatViewBlackBox />}
         {view === 'project-basis' && <ClaudeProjectBasisView onNavigate={navigate} />}
         {view === 'project-sladesk' && <ClaudeProjectSlaDeskView onNavigate={navigate} />}
         {view === 'project-autowallet' && <ClaudeProjectAutoWalletView onNavigate={navigate} />}

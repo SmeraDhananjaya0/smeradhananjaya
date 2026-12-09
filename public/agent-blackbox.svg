@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<rect width="1280" height="720" fill="#101116"/>
+<rect x="36" y="36" width="1208" height="648" rx="20" fill="#15161d" stroke="#30323f"/>
+<g font-family="Arial, sans-serif">
+<rect x="78" y="78" width="40" height="40" rx="9" fill="#818cf8"/><path d="M88 89h20v18H88z" fill="none" stroke="#101116" stroke-width="2"/>
+<text x="134" y="108" fill="#eeeff6" font-size="27" font-weight="700">Agent Black Box</text>
+<text x="80" y="192" fill="#a5adff" font-size="16" letter-spacing="3">A FLIGHT RECORDER FOR AI AGENTS</text>
+<text x="80" y="255" fill="#f3f3f7" font-size="44" font-weight="700">Make agent actions inspectable.</text>
+<text x="80" y="299" fill="#999dac" font-size="21">Record the execution. Check authorization. Verify the evidence.</text>
+<path d="M382 431h58m302 0h58" stroke="#818cf8" stroke-width="3"/>
+<g fill="#1d1f2b" stroke="#3d415b"><rect x="80" y="365" width="302" height="140" rx="13"/><rect x="440" y="365" width="302" height="140" rx="13"/><rect x="800" y="365" width="395" height="140" rx="13"/></g>
+<g fill="#a5adff" font-size="13" letter-spacing="2"><text x="104" y="400">01 / RECORD</text><text x="464" y="400">02 / EVALUATE</text><text x="824" y="400">03 / VERIFY</text></g>
+<g fill="#eeeff6" font-size="24" font-weight="700"><text x="104" y="445">Agent activity</text><text x="464" y="445">Policy decisions</text><text x="824" y="445">Hash-linked ledger</text></g>
+<g fill="#999dac" font-size="16"><text x="104" y="478">Python SDK + event ingestion</text><text x="464" y="478">Observe or enforce tool limits</text><text x="824" y="478">SHA-256 + signed checkpoints</text></g>
+<path d="M80 554h1115" stroke="#30323f"/>
+<text x="80" y="598" fill="#c1c4d3" font-size="19">Execution graphs</text><text x="355" y="598" fill="#c1c4d3" font-size="19">Incident replay</text><text x="619" y="598" fill="#c1c4d3" font-size="19">Audit exports</text>
+<text x="80" y="640" fill="#777d91" font-size="15">Simulated payments · No real money moves</text><text x="1195" y="640" fill="#a5adff" text-anchor="end" font-size="15">PROJECT OVERVIEW ↗</text>
+</g></svg>
